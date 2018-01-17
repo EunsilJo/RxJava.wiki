@@ -79,3 +79,54 @@ myObservable.subscribe(myOnNext, myError, myComplete);
 * ReactiveX를 구현하는 언어들은 각각의 특징을 가짐
 * 강제성 규칙이 존재하지는 않지만, 언어별 구현체 간에 공통적으로 유지해야하는 많은 명명 규칙 존재
 
+## Hot and Colde Observables
+#### Hot Observable
+* 생성되자 마자 항목 배출
+#### Cold Observable
+* Observer 가 구독해야 항목 배출
+#### Connectable Oservable
+* (Observer 의 구독 여부와 상관 없이) [Connect](http://reactivex.io/documentation/ko/operators/connect.html) 메소드가 호출되기 전까지 항목들을 배출하지 않음
+
+## Composition via Observable Operators
+* 리액티브 확장(reactive extensions; ReactiveX)의 연산자들은 Observable 이 배출하는 연속된 항목들을 변환, 결합, 조작하는 기능 제공
+* 연속된 비동기 호출을 구성할 수 있음, 기존 중첩된 콜백 핸들러의 단점을 해결
+
+#### Observable 생성
+`Create` `Defer` `Empty`/`Never`/`Throw` `From` `Interval` `Just` `Range` `Repeat` `Start` `Timer`
+
+#### Observable 항목 변환
+`Buffer` `FlatMap` `GroupBy` `Map` `Scan` `Window`
+
+#### Observable 필터
+`Debounce` `Distinct` `ElementAt` `Filter` `First` `IgnoreElements` `Last` `Sample` `Skip` `SkipLast` `Take` `TakeLast`
+
+#### Observable 결합
+`And`/`Then`/`When` `CombineLatest` `Join` `Merge` `StartWith` `Switch` `Zip`
+
+#### 오류 처리 연산자
+`Catch` `Retry`
+
+#### 유틸리티 연산자
+`Delay` `Do` `Materialize`/`Dematerizlize` `ObserveOn` `Serialize` `Subscribe` `SubscribeOn` `TimeInterval` `Timeout` `Timestamp` `Using`
+
+#### 조건 및 Boolean 연산자
+`All` `Amb` `Contains` `DefaultIfEmpty` `SequenceEqual` `SkipUntil` `SkipWhile` `TakeUntil` `TakeWhile`
+
+#### 수학과 조합 연산자
+`Average` `Concat` `Count` `Max` `Min` `Reduce` `Sum`
+
+#### 변환 Observable
+`To`
+
+#### 연결가능한 Observable 연산자
+`Connect` `Publish` `RefCount` `Replay`
+
+#### backpressure 연산자
+`특정 제어흐름 원칙들을 적용하는 다양한 연산자들`
+
+## Chaining Operators
+대부분의 연산자들은 Observable 상에서 동작하고 Observable 을 리턴
+
+#### 연산자 체인
+* 연산자들을 하나의 Observable 에 적용하고 또 다음 연산자에 다시 적용, 이전 연산자가 리턴한 Observable 을 기반으로 실행, 변경
+* **호출 순서**에 영향 받음 (연산자의 호출 순서가 문제 되지 않는 Builder Pattern 과 달리)
